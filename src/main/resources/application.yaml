@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: demo
+  datasource:
+    url: jdbc:mysql://localhost:3306/gamestore?useSSL=false&serverTimezone=America/Santiago&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: ${DB_PASSWORD:1234}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  web:
+    error:
+      include-message: always
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:gamestore-secreto-jwt-cambiar-en-produccion-32chars-min}
+    expiration-ms: 3600000
