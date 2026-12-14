@@ -33,7 +33,8 @@ public class JwtFilter extends OncePerRequestFilter {
                         new UsernamePasswordAuthenticationToken(
                                 c.getSubject(), null, List.of(new SimpleGrantedAuthority(rol))));
             } catch (JwtException | IllegalArgumentException e) {
-                // token inválido o vencido: la petición sigue sin autenticar y recibirá 401
+                System.out.println("=== ERROR AL VALIDAR TOKEN JWT ===");
+                e.printStackTrace();
             }
         }
         chain.doFilter(req, res);
